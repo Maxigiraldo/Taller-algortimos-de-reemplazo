@@ -38,7 +38,6 @@ class BIT():
                     replace_index = oldest_index
                     print(f"Replace oldest at position {replace_index} (page {self.queue[replace_index]}) for {p}")
                 
-                # Reemplazo común para ambos casos
                 self.queue[replace_index] = p
                 self.timestamps[replace_index] = self.time
                 self.time += 1
