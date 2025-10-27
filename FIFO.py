@@ -11,7 +11,9 @@ class FIFO():
             page (string): String with pages to be added.
         '''
         for p in page:
-            if len(self.queue) < 3:
+            if p in self.queue:
+                print(f"Page {p} in the queue.")
+            elif len(self.queue) < 3:
                 self.queue.append(p)
                 self.faults += 1
             elif p not in self.queue:
