@@ -7,14 +7,15 @@ def main():
     opt = OPT()
     bit = BIT()
     pages = "123124321532132143"
+    cells = 3
     print("FIFO Page Replacement:")
-    fifo.add(pages)
+    fifo.add(pages, cells)
     print(f"Total faults FIFO: {fifo.return_faults()}\n")
     print("\nOPT Page Replacement:")
-    opt.add(pages)
+    opt.add(pages, cells)
     print(f"Total faults OPT: {opt.return_faults()}\n")
     print("\nBIT Page Replacement:")
-    bit.add(pages)
+    bit.add(pages, cells)   
     print(f"Total faults BIT: {bit.return_faults()}\n")
 
 if __name__ == "__main__":

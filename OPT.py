@@ -3,7 +3,7 @@ class OPT:
         self.queue = []
         self.faults = 0
 
-    def add(self, pages):
+    def add(self, pages, cells):
         '''
         Adds pages to the OPT queue and counts page faults.
         
@@ -13,7 +13,7 @@ class OPT:
         for i, p in enumerate(pages):
             if p in self.queue:
                 print(f"Page {p} in the queue.")
-            elif len(self.queue) < 3:
+            elif len(self.queue) < cells:
                 self.queue.append(p)
                 self.faults += 1
             else:

@@ -6,7 +6,7 @@ class BIT():
         self.timestamps = [] # To track the age of pages
         self.time = 0  # Logical time to track page age
         
-    def add(self, page):
+    def add(self, page, cells):
         '''
         Adds pages to the BIT queue and counts page faults.
         
@@ -18,7 +18,7 @@ class BIT():
                 page_index = self.queue.index(p)
                 self.reference_bit = page_index
                 print(f"Page {p} hit. Bit moved to position {page_index}.")
-            elif len(self.queue) < 3:
+            elif len(self.queue) < cells:
                 # Queue not full - simply add the page
                 self.queue.append(p)
                 self.timestamps.append(self.time)

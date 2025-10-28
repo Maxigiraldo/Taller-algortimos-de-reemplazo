@@ -3,7 +3,7 @@ class FIFO():
         self.queue = []
         self.faults = 0
     
-    def add(self, page):
+    def add(self, page, cells):
         '''
         Adds pages to the FIFO queue and counts page faults.
         
@@ -13,7 +13,7 @@ class FIFO():
         for p in page:
             if p in self.queue:
                 print(f"Page {p} in the queue.")
-            elif len(self.queue) < 3:
+            elif len(self.queue) < cells:
                 self.queue.append(p)
                 self.faults += 1
             elif p not in self.queue:
