@@ -41,13 +41,14 @@ class BIT():
                 oldest_index = self.timestamps.index(min(self.timestamps))
 
                 if self.reference_bit == oldest_index:
-                    # Oldest has reference bit, find next oldest
+                    # El mas biejo tiene un bit de referencia, 
+                    # Encontrar el siguiente más viejo para reemplazar
                     temp_timestamps = self.timestamps.copy()
-                    temp_timestamps[oldest_index] = float('inf') # Remove oldest from consideration
-                    replace_index = temp_timestamps.index(min(temp_timestamps)) # Find next oldest
+                    temp_timestamps[oldest_index] = float('inf') # Quitar el mas viejo actual
+                    replace_index = temp_timestamps.index(min(temp_timestamps)) # Encontrar nuevo mas viejo
                     replaced_page = self.queue[replace_index]
                 else:
-                    # Replace oldest page
+                    # Remplazar el mas viejo
                     replace_index = oldest_index
                     replaced_page = self.queue[replace_index]
                 
@@ -58,7 +59,7 @@ class BIT():
                 self.faults += 1
                 is_fault = True
 
-            # Create and store the current state
+            # Crear y almacenar estado actual
             current_state = CurrentOutput(
                 current_page=p,
                 queue=self.queue,

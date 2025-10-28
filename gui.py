@@ -1,6 +1,5 @@
 import tkinter as tk
-from tkinter import ttk, messagebox, filedialog
-import csv
+from tkinter import ttk, messagebox
 from FIFO import FIFO
 from OPT import OPT
 from BIT import BIT
@@ -123,12 +122,7 @@ class PageReplacementGUI:
         notebook.add(bit_tab, text="BIT")
         self.create_result_tab(bit_tab, bit_history, bit_faults, "BIT")
         
-        # Botón para exportar resultados
-        export_frame = ttk.Frame(results_window)
-        export_frame.pack(pady=10)
-        
-        ttk.Button(export_frame, text="Exportar Resultados", 
-                  command=lambda: self.export_results(fifo_history, opt_history, bit_history)).pack()
+        # Se ha eliminado la opción de exportar resultados
     
     def create_result_tab(self, tab, history, faults, algorithm_name):
         """Crea el contenido de una pestaña de resultados"""
@@ -181,57 +175,7 @@ class PageReplacementGUI:
         tree.pack(side=tk.LEFT, fill=tk.BOTH, expand=True, padx=10, pady=10)
         scrollbar.pack(side=tk.RIGHT, fill=tk.Y, pady=10)
     
-    def export_results(self, fifo_history, opt_history, bit_history):
-        """Exporta los resultados a un archivo CSV"""
-        file_path = filedialog.asksaveasfilename(
-            defaultextension=".csv",
-            filetypes=[("CSV files", "*.csv"), ("All files", "*.*")],
-            title="Guardar resultados"
-        )
-        
-        if not file_path:
-            return
-            
-        try:
-            with open(file_path, 'w', newline='') as csvfile:
-                writer = csv.writer(csvfile)
-                
-                # Encabezados
-                writer.writerow(["Algoritmo", "Paso", "Página", "Cola", "Fallo", "Reemplazada", "Bit en"])
-                
-                # Datos FIFO
-                for i, state in enumerate(fifo_history, 1):
-                    writer.writerow([
-                        "FIFO", i, state.current_page, 
-                        ", ".join(state.queue), 
-                        "Sí" if state.is_fault else "No",
-                        state.replaced_page if state.replaced_page else "-",
-                        "-"
-                    ])
-                
-                # Datos OPT
-                for i, state in enumerate(opt_history, 1):
-                    writer.writerow([
-                        "OPT", i, state.current_page, 
-                        ", ".join(state.queue), 
-                        "Sí" if state.is_fault else "No",
-                        state.replaced_page if state.replaced_page else "-",
-                        "-"
-                    ])
-                
-                # Datos BIT
-                for i, state in enumerate(bit_history, 1):
-                    writer.writerow([
-                        "BIT", i, state.current_page, 
-                        ", ".join(state.queue), 
-                        "Sí" if state.is_fault else "No",
-                        state.replaced_page if state.replaced_page else "-",
-                        state.bit_position if state.bit_position is not None else "-"
-                    ])
-                    
-            messagebox.showinfo("Éxito", f"Resultados exportados correctamente a {file_path}")
-        except Exception as e:
-            messagebox.showerror("Error", f"Error al exportar resultados: {str(e)}")
+
 
 if __name__ == "__main__":
     root = tk.Tk()
